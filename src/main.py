@@ -1,6 +1,6 @@
 """Orquestador: guion -> verificación -> voz -> animación -> subida privada."""
 import datetime, os, shutil, sys
-from . import ideas_script, tts, anim, youtube
+from . import ideas_script, tts, anim, sfx, youtube
 from .common import ROOT, DATA, load_config, load_json, save_json
 
 
@@ -23,7 +23,12 @@ def main():
 
     segments = anim.build_segments(script)
     voice, durs = tts.synthesize([{"texto": anim.plain(s["texto"])} for s in segments], cfg, out)
-    final = anim.render(segments, durs, voice, out / "final.mp4", cfg, script.get("etiqueta", "SEGURIDAD"))
+    segs_t, t = [], 0.0
+    for r, d in zip(segments, durs):
+        segs_t.append(anim.Segment(r, t, d))
+        t += d
+    audio = sfx.mix(segs_t, voice, out / "audio_final.wav", cfg.get("musica", True))
+    final = anim.render(segments, durs, audio, out / "final.mp4", cfg, script.get("etiqueta", "SEGURIDAD"))
 
     tags = [h.lstrip("#") for h in (script.get("hashtags", []) + cfg["hashtags_fijos"])]
     hashtags = " ".join("#" + t for t in tags[:6])

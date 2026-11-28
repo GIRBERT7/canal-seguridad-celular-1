@@ -8,6 +8,7 @@ FB = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
 FR = "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
 GREEN, RED, WHITE = (74, 222, 128), (239, 68, 68), (255, 255, 255)
 GRAY, YELLOW, BLUE = (148, 156, 180), (250, 204, 21), (96, 165, 250)
+CYAN, MAGENTA = (34, 211, 238), (244, 114, 182)
 DARK = (20, 24, 38)
 PH = (270, 520, 810, 1440)
 SC = (300, 590, 780, 1370)
@@ -27,6 +28,13 @@ def clamp(x, a=0.0, b=1.0):
 
 def ease(x):
     return 1 - (1 - clamp(x)) ** 3
+
+
+def easeback(x):
+    x = clamp(x)
+    c1 = 1.70158
+    c3 = c1 + 1
+    return 1 + c3 * (x - 1) ** 3 + c1 * (x - 1) ** 2
 
 
 def lerp(a, b, t):
@@ -95,9 +103,10 @@ def make_chip(text, kind):
         sz -= 4
         f = font(sz)
     w, h = int(f.getlength(text) + 150), 96
-    lay = Image.new("RGBA", (w + 4, h + 4), (0, 0, 0, 0))
+    lay = Image.new("RGBA", (w + 16, h + 18), (0, 0, 0, 0))
     d = ImageDraw.Draw(lay)
     fill, fg = {"bad": (RED, WHITE), "good": ((245, 245, 247), DARK), "tip": (YELLOW, DARK)}[kind]
+    d.rounded_rectangle((6, 12, w + 6, h + 12), radius=30, fill=(0, 0, 0, 110))
     d.rounded_rectangle((0, 0, w, h), radius=30, fill=fill)
     cx, cy = 48, h // 2
     if kind == "bad":
@@ -304,56 +313,156 @@ class Segment:
         return res
 
 
-def draw_frame(seg, local_t, global_p, cfg, tag):
+_white = None
+_particles = [((i * 197 + 53) % 1000 / 1000.0, (i * 89 + 17) % 1000 / 1000.0, 0.4 + (i % 5) * 0.25, 4 + (i % 4) * 2) for i in range(18)]
+
+
+def animated_bg(T):
     base = background()
     d = ImageDraw.Draw(base)
+    for k in range(-1, 23):
+        y = k * 90 - (T * 45) % 90
+        d.line((0, y, W, y), fill=(24, 31, 54), width=2)
+    for k in range(0, 13):
+        d.line((k * 90, 0, k * 90, H), fill=(22, 29, 50), width=2)
+    for i, (fx, fy, sp, r) in enumerate(_particles):
+        x = fx * W + math.sin(T * sp + i) * 30
+        y = H - ((fy * H + T * 70 * sp) % (H + 60)) + 30
+        col = mix((20, 26, 46), GREEN if i % 2 else CYAN, 0.35)
+        d.ellipse((x - r, y - r, x + r, y + r), fill=col)
+    return base, d
+
+
+def icon_warning(d, cx, cy, sz, col):
+    d.polygon([(cx, cy - sz), (cx + sz * 1.1, cy + sz * 0.8), (cx - sz * 1.1, cy + sz * 0.8)], fill=col)
+    d.rectangle((cx - sz * 0.1, cy - sz * 0.35, cx + sz * 0.1, cy + sz * 0.25), fill=DARK)
+    d.ellipse((cx - sz * 0.12, cy + sz * 0.35, cx + sz * 0.12, cy + sz * 0.59), fill=DARK)
+
+
+def icon_shield(d, cx, cy, sz, col):
+    pts = [(cx - sz, cy - sz * 0.8), (cx, cy - sz), (cx + sz, cy - sz * 0.8), (cx + sz * 0.9, cy + sz * 0.2),
+           (cx, cy + sz * 1.1), (cx - sz * 0.9, cy + sz * 0.2)]
+    d.polygon(pts, fill=col)
+    w = max(4, int(sz * 0.18))
+    d.line((cx - sz * 0.4, cy + sz * 0.05, cx - sz * 0.1, cy + sz * 0.35), fill=DARK, width=w)
+    d.line((cx - sz * 0.1, cy + sz * 0.35, cx + sz * 0.45, cy - sz * 0.3), fill=DARK, width=w)
+
+
+def icon_star(d, cx, cy, r, col):
+    d.polygon([(cx, cy - r), (cx + r * .25, cy - r * .25), (cx + r, cy), (cx + r * .25, cy + r * .25), (cx, cy + r),
+               (cx - r * .25, cy + r * .25), (cx - r, cy), (cx - r * .25, cy - r * .25)], fill=col)
+
+
+def phone_layer(seg, local_t, p, visual):
+    lay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    ld = ImageDraw.Draw(lay)
+    draw_phone(ld)
+    VISUALS.get(visual, v_apps)(lay, ld, p, seg.raw.get("datos") or {})
+    crop = lay.crop((190, 440, 890, 1520))
+    sc = 0.86 + 0.14 * easeback(local_t / 0.5)
+    decay = max(0.0, 1 - local_t / 0.45)
+    angle = 3.2 * math.sin(local_t * 38) * decay if seg.kind == "paso" else 0.0
+    ox = 9 * math.sin(local_t * 75) * decay if seg.kind == "paso" else 0.0
+    if abs(sc - 1) > 0.004 or abs(angle) > 0.05:
+        if abs(sc - 1) > 0.004:
+            crop = crop.resize((int(crop.width * sc), int(crop.height * sc)), Image.BILINEAR)
+        if abs(angle) > 0.05:
+            crop = crop.rotate(angle, expand=True, resample=Image.BILINEAR)
+    cx, cy = 190 + 350 + ox, 440 + 540
+    return crop, int(cx - crop.width / 2), int(cy - crop.height / 2)
+
+
+def draw_frame(seg, local_t, global_p, cfg, tag):
+    global _white
+    T = seg.t0 + local_t
+    base, d = animated_bg(T)
     p = clamp(local_t / seg.dur)
+    s_solved = ease((p - 0.5) / 0.25) if seg.kind == "paso" else 1.0
+    # brillo de neón detrás del celular (rojo = problema, verde = solución)
+    pulse = 0.5 + 0.5 * math.sin(T * 3.2)
+    gcol = mix(RED, GREEN, s_solved) if seg.kind == "paso" else GREEN
+    for k in range(9):
+        e = 8 + k * 14
+        c = mix((12, 16, 32), gcol, (0.30 + 0.18 * pulse) * (1 - k / 9))
+        d.rounded_rectangle((PH[0] - e, PH[1] - e, PH[2] + e, PH[3] + e), radius=70 + e, outline=c, width=14)
+    # iconos laterales
+    bob = math.sin(T * 2.4) * 10
+    if seg.kind == "paso":
+        if s_solved < 0.5:
+            icon_warning(d, 120, 990 + bob, 62 + 6 * pulse, YELLOW)
+        else:
+            icon_shield(d, 120, 990 + bob, 64 + 8 * ease((s_solved - 0.5) * 2), GREEN)
+    else:
+        icon_shield(d, 120, 990 + bob, 62, GREEN)
+    for j, (sx, sy, sr) in enumerate([(950, 880, 34), (985, 1060, 22), (925, 1190, 28)]):
+        tw = 0.55 + 0.45 * math.sin(T * 4 + j * 2)
+        icon_star(d, sx, sy + bob * (0.6 if j % 2 else -0.6), sr * tw + 6, mix((26, 33, 58), CYAN if j % 2 else YELLOW, 0.4 + 0.6 * tw))
     # cabecera
     ft = font(30)
-    tw = int(ft.getlength(tag.upper())) + 44
-    d.rounded_rectangle((60, 80, 60 + tw, 134), radius=18, fill=(34, 41, 66))
+    tw_ = int(ft.getlength(tag.upper())) + 44
+    d.rounded_rectangle((60, 80, 60 + tw_, 134), radius=18, fill=(34, 41, 66), outline=GREEN, width=2)
     d.text((82, 107), tag.upper(), font=ft, fill=GREEN, anchor="lm")
     if seg.kind == "paso":
-        d.text((1020, 107), f"{seg.raw['n']}/{seg.raw['total']}", font=font(34), fill=GRAY, anchor="rm")
+        n, tot = seg.raw["n"], seg.raw["total"]
+        for i in range(tot):
+            cx = 1020 - (tot - 1 - i) * 34
+            d.ellipse((cx - 11, 96, cx + 11, 118), fill=GREEN if i < n else (52, 60, 90))
     # pieza superior
     if seg.kind == "gancho":
-        a = ease(local_t / 0.35)
+        a = easeback(local_t / 0.45)
         f, lines = title_lines(seg.raw["texto"], 88)
         for i, ln in enumerate(lines[:4]):
-            draw_word_line(d, 540, 250 + i * 104 + (1 - a) * 30, ln, f)
+            draw_word_line(d, 540, 250 + i * 104 + (1 - a) * 90, ln, f)
     else:
         for i, chip in enumerate(seg.chips):
-            start = 0.0 if i == 0 else 0.45 * seg.dur if seg.kind == "paso" else 0.0
-            a = ease((local_t - start) / 0.35)
-            if a > 0:
-                x = (W - chip.width) / 2
-                paste(base, chip, x, 215 + i * 118 + (1 - a) * -26, a)
-    # celular
-    draw_phone(d)
+            start = 0.0 if i == 0 else (0.45 * seg.dur if seg.kind == "paso" else 0.0)
+            age = local_t - start
+            a = easeback(age / 0.4)
+            if age > 0:
+                ch = chip
+                if a < 0.98:
+                    k = 0.55 + 0.45 * a
+                    ch = chip.resize((max(2, int(chip.width * k)), max(2, int(chip.height * k))), Image.BILINEAR)
+                shake = 10 * math.sin(age * 60) * max(0, 1 - age / 0.35) if (i == 0 and seg.kind == "paso") else 0
+                paste(base, ch, (W - ch.width) / 2 + shake, 205 + i * 118 + (1 - a) * -40, clamp(age / 0.12))
+    # celular (con golpe de zoom y sacudida)
     visual = seg.raw.get("visual", "apps") if seg.kind == "paso" else "apps"
-    VISUALS.get(visual, v_apps)(base, d, p, seg.raw.get("datos") or {})
-    # subtítulos
-    cur = None
+    crop, px, py = phone_layer(seg, local_t, p, visual)
+    paste(base, crop, px, py, 1)
+    d = ImageDraw.Draw(base)
+    # subtítulos con efecto pop
+    cur, c0 = None, 0.0
     for t0, t1, c in seg.chunks:
         if t0 <= local_t < t1 + 0.02:
-            cur = c
+            cur, c0 = c, t0
     if cur is None and seg.chunks:
-        cur = seg.chunks[-1][2] if local_t > 0.1 else seg.chunks[0][2]
+        cur, c0 = (seg.chunks[-1][2], seg.chunks[-1][0]) if local_t > 0.1 else (seg.chunks[0][2], 0.0)
     if cur:
         f = font(80)
         while sum(f.getlength(w) for w, _ in cur) + f.getlength(" ") * (len(cur) - 1) > 900 and f.size > 50:
             f = font(f.size - 6)
         total = sum(f.getlength(w) for w, _ in cur) + f.getlength(" ") * (len(cur) - 1)
-        lay = Image.new("RGBA", (int(total) + 70, 130), (0, 0, 0, 0))
-        ImageDraw.Draw(lay).rounded_rectangle((0, 0, lay.width - 1, 129), radius=30, fill=(0, 0, 0, 185))
-        paste(base, lay, 540 - lay.width / 2, 1515, 1)
-        draw_word_line(d, 540, 1580, cur, f)
+        lay = Image.new("RGBA", (int(total) + 90, 150), (0, 0, 0, 0))
+        ld = ImageDraw.Draw(lay)
+        ld.rounded_rectangle((0, 8, lay.width - 1, 138), radius=32, fill=(0, 0, 0, 195), outline=(60, 70, 100, 255), width=2)
+        draw_word_line(ld, lay.width / 2, 74, cur, f)
+        k = 0.8 + 0.2 * easeback((local_t - c0) / 0.16)
+        if k < 0.995:
+            lay = lay.resize((int(lay.width * k), int(lay.height * k)), Image.BILINEAR)
+        paste(base, lay, 540 - lay.width / 2, 1595 - lay.height / 2, 1)
+        d = ImageDraw.Draw(base)
     # pie
-    d.text((60, 1815), cfg.get("usuario", "@tucanal"), font=font(34), fill=GRAY, anchor="lm")
-    d.line((60, 1760, 1020, 1760), fill=(52, 60, 90), width=5)
+    d.text((60, 1830), cfg.get("usuario", "@tucanal"), font=font(34), fill=GRAY, anchor="lm")
+    d.line((60, 1775, 1020, 1775), fill=(52, 60, 90), width=6)
     xe = 60 + 960 * global_p
-    d.line((60, 1760, xe, 1760), fill=GREEN, width=5)
-    d.ellipse((xe - 10, 1750, xe + 10, 1770), fill=GREEN)
+    d.line((60, 1775, xe, 1775), fill=GREEN, width=6)
+    d.ellipse((xe - 11, 1764, xe + 11, 1786), fill=GREEN)
+    # destello al cambiar de escena
+    fa = max(0.0, 1 - local_t / 0.16) * 0.45
+    if fa > 0.01:
+        if _white is None:
+            _white = Image.new("RGB", (W, H), (255, 255, 255))
+        base = Image.blend(base, _white, fa)
     return base
 
 
