@@ -15,7 +15,21 @@
     "qué hacer si te roban o pierdes el celular",
     "estafas de llamadas y falsos soportes técnicos"
   ],
-  "hashtags_fijos": ["#seguridaddigital", "#trucoscelular", "#shorts"],
+  "hashtags_fijos": [
+    "#seguridaddigital",
+    "#trucoscelular",
+    "#shorts"
+  ],
   "declarar_contenido_sintetico": true,
-  "creditos_en_descripcion": "Animación creada con código. Voz generada por IA. Consejos generales: revisa los ajustes de tu propio celular."
+  "creditos_en_descripcion": "Animación y efectos creados con código. Voz generada por IA. Consejos generales: revisa los ajustes de tu propio celular.",
+  "motor_voz": "gemini",
+  "voz_gemini": "Puck",
+  "musica": true,
+  "formatos": [
+    "tutorial",
+    "mito",
+    "quiz",
+    "antes_despues",
+    "historia"
+  ]
 }
