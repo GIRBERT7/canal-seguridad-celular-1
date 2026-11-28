@@ -1,37 +1,92 @@
 [
   {
-    "titulo": "5 señales de que un mensaje es una estafa",
-    "tema": "Cómo reconocer mensajes fraudulentos y qué hacer",
-    "etiqueta": "SEGURIDAD",
-    "gancho": "Antes de tocar ese enlace, mira estas *5 señales*",
-    "pasos": [
-      {"narracion": "Si te meten *urgencia*, desconfía: quieren que no pienses.", "problema": "Mensaje con urgencia", "solucion": "Pausa y no respondas", "visual": "chat_link", "datos": {"mensaje": "Tu cuenta será bloqueada hoy. Confirma tus datos ahora", "enlace": "cuenta-segura.xyz", "sello": "ESTAFA"}},
-      {"narracion": "Un enlace raro no es tu banco. Entra tú mismo por la *app oficial*.", "problema": "Enlace desconocido", "solucion": "Entra por la app oficial", "visual": "chat_link", "datos": {"mensaje": "Recibiste un paquete. Paga el envío aquí", "enlace": "envio-rapido.top", "sello": "FALSO"}},
-      {"narracion": "Nadie legítimo te pide el *código* que te llega por mensaje.", "problema": "Te piden tu código", "solucion": "Nunca lo compartas", "visual": "lock", "datos": {"etiqueta": "Código de verificación"}},
-      {"narracion": "Premios que no pediste, ofertas imposibles: casi siempre es *anzuelo*.", "problema": "Ganaste un premio", "solucion": "Si no participaste, ignóralo", "visual": "chat_link", "datos": {"mensaje": "¡Ganaste un celular nuevo! Reclámalo ya", "enlace": "premio-hoy.click", "sello": "ANZUELO"}},
-      {"narracion": "Si un conocido te pide dinero por chat, *llámalo* para confirmar.", "problema": "Amigo pide dinero", "solucion": "Llámalo para confirmar", "visual": "notif", "datos": {"items": ["Presta dinero urgente", "Es una emergencia", "Mándalo ya"]}}
-    ],
-    "cierre": "*Guárdalo* y mándaselo a quien más lo necesite",
-    "descripcion": "Cinco señales para reconocer un mensaje fraudulento y qué hacer en cada caso.",
-    "hashtags": ["#estafas", "#whatsapp", "#seguridad"],
-    "fuentes": ["Guías de seguridad de tu banco", "Consejos de ciberseguridad de organismos oficiales de tu país"]
-  },
-  {
     "titulo": "Permisos de apps que debes revisar hoy",
     "tema": "Cómo revisar y limitar los permisos de las apps",
     "etiqueta": "CELULAR",
     "gancho": "Tus apps saben más de ti de lo que *crees*",
     "pasos": [
-      {"narracion": "Una app de linterna no necesita tu *ubicación*. Quítasela.", "problema": "Linterna pide ubicación", "solucion": "Quita permisos de más", "visual": "toggles", "datos": {"items": ["Cámara", "Ubicación", "Micrófono", "Contactos"], "malo": 1}},
-      {"narracion": "Para la ubicación, elige *solo mientras usas* la app, si tu celular lo permite.", "problema": "Ubicación siempre activa", "solucion": "Solo mientras la usas", "visual": "toggles", "datos": {"items": ["Mapas", "Clima", "Juego", "Tienda"], "malo": 2}},
-      {"narracion": "Revisa qué apps tienen acceso al *micrófono* y a la cámara.", "problema": "Micrófono sin motivo", "solucion": "Déjalo solo donde lo uses", "visual": "toggles", "datos": {"items": ["Llamadas", "Notas de voz", "Juego", "Calculadora"], "malo": 3}},
-      {"narracion": "Las apps que ya no usas siguen ahí. *Desinstálalas*.", "problema": "Apps que no usas", "solucion": "Desinstálalas", "visual": "meter", "datos": {"etiqueta": "Apps instaladas", "antes": 80, "despues": 45, "unidad": ""}},
-      {"narracion": "Haz esta revisión una vez al *mes*. Toma cinco minutos.", "problema": "Se te olvida revisar", "solucion": "Ponte un recordatorio mensual", "visual": "notif", "datos": {"items": ["Revisar permisos", "Borrar apps viejas", "Actualizar el celular"]}}
+      {
+        "narracion": "Una app de linterna no necesita tu *ubicación*. Quítasela.",
+        "problema": "Linterna pide ubicación",
+        "solucion": "Quita permisos de más",
+        "visual": "toggles",
+        "datos": {
+          "items": [
+            "Cámara",
+            "Ubicación",
+            "Micrófono",
+            "Contactos"
+          ],
+          "malo": 1
+        }
+      },
+      {
+        "narracion": "Para la ubicación, elige *solo mientras usas* la app, si tu celular lo permite.",
+        "problema": "Ubicación siempre activa",
+        "solucion": "Solo mientras la usas",
+        "visual": "toggles",
+        "datos": {
+          "items": [
+            "Mapas",
+            "Clima",
+            "Juego",
+            "Tienda"
+          ],
+          "malo": 2
+        }
+      },
+      {
+        "narracion": "Revisa qué apps tienen acceso al *micrófono* y a la cámara.",
+        "problema": "Micrófono sin motivo",
+        "solucion": "Déjalo solo donde lo uses",
+        "visual": "toggles",
+        "datos": {
+          "items": [
+            "Llamadas",
+            "Notas de voz",
+            "Juego",
+            "Calculadora"
+          ],
+          "malo": 3
+        }
+      },
+      {
+        "narracion": "Las apps que ya no usas siguen ahí. *Desinstálalas*.",
+        "problema": "Apps que no usas",
+        "solucion": "Desinstálalas",
+        "visual": "meter",
+        "datos": {
+          "etiqueta": "Apps instaladas",
+          "antes": 80,
+          "despues": 45,
+          "unidad": ""
+        }
+      },
+      {
+        "narracion": "Haz esta revisión una vez al *mes*. Toma cinco minutos.",
+        "problema": "Se te olvida revisar",
+        "solucion": "Ponte un recordatorio mensual",
+        "visual": "notif",
+        "datos": {
+          "items": [
+            "Revisar permisos",
+            "Borrar apps viejas",
+            "Actualizar el celular"
+          ]
+        }
+      }
     ],
     "cierre": "*Guárdalo* y revísalo hoy mismo",
     "descripcion": "Cómo revisar los permisos de tus apps y proteger tu privacidad en cinco pasos.",
-    "hashtags": ["#privacidad", "#permisos", "#celular"],
-    "fuentes": ["Ayuda oficial de Android", "Soporte oficial de Apple"]
+    "hashtags": [
+      "#privacidad",
+      "#permisos",
+      "#celular"
+    ],
+    "fuentes": [
+      "Ayuda oficial de Android",
+      "Soporte oficial de Apple"
+    ]
   },
   {
     "titulo": "Haz que la batería de tu celular dure más",
@@ -39,15 +94,81 @@
     "etiqueta": "CELULAR",
     "gancho": "Tu batería no se gasta sola: estos son los *culpables*",
     "pasos": [
-      {"narracion": "Una pantalla muy brillante es de lo que más gasta. Bájale el *brillo*.", "problema": "Brillo al máximo", "solucion": "Brillo automático o más bajo", "visual": "meter", "datos": {"etiqueta": "Batería restante", "antes": 20, "despues": 35, "unidad": "%"}},
-      {"narracion": "Activa el *modo ahorro* antes de quedarte sin carga.", "problema": "Batería al 20%", "solucion": "Activa el modo ahorro", "visual": "meter", "datos": {"etiqueta": "Batería restante", "antes": 20, "despues": 45, "unidad": "%"}},
-      {"narracion": "Las apps con ubicación *siempre* activa consumen de más.", "problema": "Ubicación siempre activa", "solucion": "Solo mientras usas la app", "visual": "toggles", "datos": {"items": ["Mapas", "Redes", "Juego", "Tienda"], "malo": 1}},
-      {"narracion": "Silencia las *notificaciones* que no necesitas: cada una enciende la pantalla.", "problema": "Avisos todo el día", "solucion": "Silencia apps que no usas", "visual": "notif", "datos": {"items": ["Oferta del día", "Nuevo juego", "Te extrañamos"]}},
-      {"narracion": "Y no lo dejes al sol: el *calor* daña la batería.", "problema": "Celular al sol", "solucion": "Guárdalo a la sombra", "visual": "meter", "datos": {"etiqueta": "Temperatura del celular", "antes": 90, "despues": 30, "unidad": "°"}}
+      {
+        "narracion": "Una pantalla muy brillante es de lo que más gasta. Bájale el *brillo*.",
+        "problema": "Brillo al máximo",
+        "solucion": "Brillo automático o más bajo",
+        "visual": "meter",
+        "datos": {
+          "etiqueta": "Batería restante",
+          "antes": 20,
+          "despues": 35,
+          "unidad": "%"
+        }
+      },
+      {
+        "narracion": "Activa el *modo ahorro* antes de quedarte sin carga.",
+        "problema": "Batería al 20%",
+        "solucion": "Activa el modo ahorro",
+        "visual": "meter",
+        "datos": {
+          "etiqueta": "Batería restante",
+          "antes": 20,
+          "despues": 45,
+          "unidad": "%"
+        }
+      },
+      {
+        "narracion": "Las apps con ubicación *siempre* activa consumen de más.",
+        "problema": "Ubicación siempre activa",
+        "solucion": "Solo mientras usas la app",
+        "visual": "toggles",
+        "datos": {
+          "items": [
+            "Mapas",
+            "Redes",
+            "Juego",
+            "Tienda"
+          ],
+          "malo": 1
+        }
+      },
+      {
+        "narracion": "Silencia las *notificaciones* que no necesitas: cada una enciende la pantalla.",
+        "problema": "Avisos todo el día",
+        "solucion": "Silencia apps que no usas",
+        "visual": "notif",
+        "datos": {
+          "items": [
+            "Oferta del día",
+            "Nuevo juego",
+            "Te extrañamos"
+          ]
+        }
+      },
+      {
+        "narracion": "Y no lo dejes al sol: el *calor* daña la batería.",
+        "problema": "Celular al sol",
+        "solucion": "Guárdalo a la sombra",
+        "visual": "meter",
+        "datos": {
+          "etiqueta": "Temperatura del celular",
+          "antes": 90,
+          "despues": 30,
+          "unidad": "°"
+        }
+      }
     ],
     "cierre": "*Guárdalo* y cuéntame cuál no sabías",
     "descripcion": "Cinco hábitos simples para que la batería de tu celular rinda más durante el día.",
-    "hashtags": ["#bateria", "#trucoscelular", "#android"],
-    "fuentes": ["Soporte oficial de tu fabricante", "Guía de batería de Apple"]
+    "hashtags": [
+      "#bateria",
+      "#trucoscelular",
+      "#android"
+    ],
+    "fuentes": [
+      "Soporte oficial de tu fabricante",
+      "Guía de batería de Apple"
+    ]
   }
 ]
