@@ -1,0 +1,57 @@
+name: Generar video
+
+on:
+  schedule:
+    - cron: "0 14 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  generar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Instalar ffmpeg y fuentes
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg fonts-dejavu-core
+
+      - run: pip install -r requirements.txt
+
+      - name: Generar el video
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+        run: python -m src.main
+
+      - name: Guardar historial y cola
+        run: |
+          git config user.name "canal-bot"
+          git config user.email "canal-bot@users.noreply.github.com"
+          git add data
+          git diff --cached --quiet || (git commit -m "Actualizar historial" && git push)
+
+      - name: Publicar el archivo como release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          STAMP=$(cat output/latest/stamp.txt)
+          echo "STAMP=$STAMP" >> "$GITHUB_ENV"
+          gh release create "video-$STAMP" output/latest/final.mp4 --prerelease \
+            --title "Video $STAMP" --notes "Generado automáticamente."
+          echo "RELEASE_URL=${{ github.server_url }}/${{ github.repository }}/releases/tag/video-$STAMP" >> "$GITHUB_ENV"
+
+      - name: Avisarte para aprobar
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python -m src.notify
