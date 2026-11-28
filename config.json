@@ -1,0 +1,21 @@
+{
+  "canal_nombre": "Seguridad y Trucos de Celular",
+  "usuario": "@tucanal",
+  "voz": "es-MX-JorgeNeural",
+  "velocidad": "+8%",
+  "categorias": [
+    "estafas por mensaje y WhatsApp",
+    "privacidad y permisos de las apps",
+    "contraseñas y verificación en dos pasos",
+    "batería y rendimiento del celular",
+    "almacenamiento y fotos del celular",
+    "wifi público y datos móviles",
+    "compras seguras por internet",
+    "notificaciones y concentración",
+    "qué hacer si te roban o pierdes el celular",
+    "estafas de llamadas y falsos soportes técnicos"
+  ],
+  "hashtags_fijos": ["#seguridaddigital", "#trucoscelular", "#shorts"],
+  "declarar_contenido_sintetico": true,
+  "creditos_en_descripcion": "Animación creada con código. Voz generada por IA. Consejos generales: revisa los ajustes de tu propio celular."
+}
