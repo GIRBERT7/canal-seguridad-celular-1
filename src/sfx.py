@@ -184,8 +184,18 @@ def events(segs):
             ev.append((t0 + 0.05, "bad"))
             ev.append((t0 + 0.45 * d, "good"))
             v = s.raw.get("visual", "apps")
+            dat = s.raw.get("datos") or {}
             if v == "chat_link":
+                if dat.get("quiz"):
+                    ev.append((t0 + 0.3 * d, "rise"))
+                ev.append((t0 + 0.53 * d, "good" if dat.get("veredicto") == "legitimo" else "stamp"))
+            elif v == "mito":
                 ev.append((t0 + 0.53 * d, "stamp"))
+            elif v == "versus":
+                ev.append((t0 + 0.5 * d, "rise"))
+            elif v == "chat_story":
+                for i in range(min(3, len(dat.get("mensajes") or [1]))):
+                    ev.append((t0 + (0.03 + 0.16 * i) * d, "pop"))
             elif v == "toggles":
                 ev.append((t0 + 0.52 * d, "click"))
             elif v == "meter":
@@ -210,7 +220,8 @@ def mix(segs, voice_path, out_path, musica=True):
     fx = fx[: len(voice)]
     bed = np.zeros(len(voice))
     if musica:
-        bed = music(total)[: len(voice)]
+        bed = music(total)
+        bed = np.pad(bed, (0, max(0, len(voice) - len(bed))))[: len(voice)]
         env = _ma(np.abs(voice), int(0.08 * SR))
         duck = 1 - 0.65 * np.clip(env * 5, 0, 1)
         fade = np.minimum(1, np.minimum(np.arange(len(bed)) / (1.0 * SR), (len(bed) - np.arange(len(bed))) / (1.2 * SR)))

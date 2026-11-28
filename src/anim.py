@@ -173,32 +173,39 @@ def v_apps(base, d, p, dt):
 
 def v_chat_link(base, d, p, dt):
     a, s = ease(p / 0.2), ease((p - 0.5) / 0.25)
+    legit = dt.get("veredicto") == "legitimo"
+    vcol = GREEN if legit else RED
     d.text((330, 650), "Mensajes", font=font(30), fill=GRAY, anchor="lm")
     d.ellipse((330, 700, 380, 750), fill=(70, 78, 110))
     if a < 0.03:
         return
     msg = dt.get("mensaje", "Tu cuenta será bloqueada. Confirma tus datos ahora")
-    link = dt.get("enlace", "cuenta-segura.xyz")
+    link = dt.get("enlace", "")
     f = font(30, False)
-    lines = wrap(msg, f, 360)[:4]
-    h = len(lines) * 40 + 90
+    lines = wrap(msg, f, 360)[:5]
+    h = len(lines) * 40 + (90 if link else 56)
     ox = (1 - a) * -80
     x0, y0 = 395 + ox, 700
-    col = mix((60, 66, 94), RED, s)
+    col = mix((60, 66, 94), vcol, s)
     d.rounded_rectangle((x0, y0, x0 + 385, y0 + h), radius=26, fill=(48, 54, 82), outline=col, width=3 + int(3 * s))
     for i, ln in enumerate(lines):
         d.text((x0 + 22, y0 + 36 + i * 40), ln, font=f, fill=WHITE, anchor="lm")
-    ly = y0 + h - 34
-    d.text((x0 + 22, ly), link, font=font(28, False), fill=BLUE, anchor="lm")
-    d.line((x0 + 22, ly + 17, x0 + 22 + font(28, False).getlength(link), ly + 17), fill=BLUE, width=2)
+    if link:
+        ly = y0 + h - 34
+        d.text((x0 + 22, ly), link, font=font(28, False), fill=BLUE, anchor="lm")
+        d.line((x0 + 22, ly + 17, x0 + 22 + font(28, False).getlength(link), ly + 17), fill=BLUE, width=2)
+    if dt.get("quiz") and s < 0.02:
+        bob = math.sin(p * 40) * 8
+        d.text((540, 1180 + bob), "?", font=font(190), fill=YELLOW, anchor="mm")
+        d.text((540, 1300), "¿Estafa o legítimo?", font=font(34), fill=GRAY, anchor="mm")
     if s > 0.02:
-        sello = dt.get("sello", "ESTAFA")
-        fs = font(70)
+        sello = dt.get("sello") or ("LEGÍTIMO" if legit else "ESTAFA")
+        fs = font(64 if len(sello) > 7 else 70)
         tw = int(fs.getlength(sello)) + 70
         st = Image.new("RGBA", (tw, 130), (0, 0, 0, 0))
         sd = ImageDraw.Draw(st)
-        sd.rounded_rectangle((0, 0, tw - 1, 129), radius=24, outline=RED, width=9)
-        sd.text((tw // 2, 65), sello, font=fs, fill=RED, anchor="mm")
+        sd.rounded_rectangle((0, 0, tw - 1, 129), radius=24, outline=vcol, width=9)
+        sd.text((tw // 2, 65), sello, font=fs, fill=vcol, anchor="mm")
         st = st.rotate(12, expand=True, resample=Image.BICUBIC)
         sc = 0.6 + 0.4 * s
         st = st.resize((int(st.width * sc), int(st.height * sc)))
@@ -278,8 +285,77 @@ def v_notif(base, d, p, dt):
         d.text((540, 1100), "Silencio", font=font(48), fill=mix((10, 14, 26), GREEN, k), anchor="mm")
 
 
+def v_mito(base, d, p, dt):
+    a, s = ease(p / 0.2), ease((p - 0.5) / 0.25)
+    f = font(34)
+    mito = wrap(dt.get("mito", "Cerrar las apps ahorra batería"), f, 380)[:4]
+    real = wrap(dt.get("realidad", "Casi siempre no ayuda"), f, 380)[:4]
+    if a > 0.03:
+        oy = (1 - a) * -50
+        h = 90 + len(mito) * 44
+        d.rounded_rectangle((318, 650 + oy, 762, 650 + h + oy), radius=28, fill=(62, 28, 40), outline=RED, width=3)
+        d.text((345, 690 + oy), "MITO", font=font(28), fill=RED, anchor="lm")
+        for i, ln in enumerate(mito):
+            d.text((345, 745 + i * 44 + oy), ln, font=f, fill=mix(WHITE, GRAY, s), anchor="lm")
+        if s > 0.02:
+            x1, y1 = 318 + 444 * s, 650 + h * s + oy
+            d.line((318, 650 + oy, x1, y1), fill=RED, width=9)
+    if s > 0.03:
+        oy = (1 - s) * 60
+        y0 = 650 + 90 + len(mito) * 44 + 60
+        h = 90 + len(real) * 44
+        d.rounded_rectangle((318, y0 + oy, 762, y0 + h + oy), radius=28, fill=(20, 64, 42), outline=GREEN, width=3)
+        d.text((345, y0 + 40 + oy), "REALIDAD", font=font(28), fill=GREEN, anchor="lm")
+        for i, ln in enumerate(real):
+            d.text((345, y0 + 95 + i * 44 + oy), ln, font=f, fill=WHITE, anchor="lm")
+
+
+def v_versus(base, d, p, dt):
+    a, s = ease(p / 0.2), ease((p - 0.5) / 0.25)
+    f = font(34)
+    antes = wrap(dt.get("antes", "Sin protección"), f, 380)[:4]
+    desp = wrap(dt.get("despues", "Protegido"), f, 380)[:4]
+    h1 = 100 + len(antes) * 44
+    if a > 0.03:
+        oy = (1 - a) * -50
+        d.rounded_rectangle((318, 650 + oy, 762, 650 + h1 + oy), radius=28, fill=(62, 28, 40), outline=RED, width=3)
+        d.text((345, 692 + oy), "ANTES", font=font(30), fill=RED, anchor="lm")
+        for i, ln in enumerate(antes):
+            d.text((345, 748 + i * 44 + oy), ln, font=f, fill=WHITE, anchor="lm")
+    if s > 0.03:
+        ay = 650 + h1 + 14
+        d.polygon([(540 - 26, ay + 6), (540 + 26, ay + 6), (540, ay + 46)], fill=mix((10, 14, 26), GREEN, s))
+        oy = (1 - s) * 70
+        y0 = 650 + h1 + 62
+        h2 = 100 + len(desp) * 44
+        d.rounded_rectangle((318, y0 + oy, 762, y0 + h2 + oy), radius=28, fill=(20, 64, 42), outline=GREEN, width=3)
+        d.text((345, y0 + 42 + oy), "DESPUÉS", font=font(30), fill=GREEN, anchor="lm")
+        for i, ln in enumerate(desp):
+            d.text((345, y0 + 98 + i * 44 + oy), ln, font=f, fill=WHITE, anchor="lm")
+
+
+def v_chat_story(base, d, p, dt):
+    msgs = (dt.get("mensajes") or [{"de": "ellos", "texto": "Hola, soy del banco"}])[:3]
+    f = font(30, False)
+    y = 665
+    for i, m in enumerate(msgs):
+        t = ease((p - (0.03 + 0.16 * i)) / 0.12)
+        txt = wrap(m.get("texto", ""), f, 330)[:4]
+        h = len(txt) * 38 + 44
+        if t > 0.03:
+            mine = m.get("de") == "tu"
+            x0 = 392 if mine else 318
+            off = (1 - t) * (60 if mine else -60)
+            fill = (37, 99, 235) if mine else (48, 54, 82)
+            d.rounded_rectangle((x0 + off, y, x0 + 370 + off, y + h), radius=26, fill=fill)
+            for k, ln in enumerate(txt):
+                d.text((x0 + 22 + off, y + 34 + k * 38), ln, font=f, fill=WHITE, anchor="lm")
+        y += h + 22
+
+
 VISUALS = {"apps": v_apps, "chat_link": v_chat_link, "toggles": v_toggles,
-           "meter": v_meter, "lock": v_lock, "notif": v_notif}
+           "meter": v_meter, "lock": v_lock, "notif": v_notif,
+           "mito": v_mito, "versus": v_versus, "chat_story": v_chat_story}
 
 
 # ---------- composición ----------
