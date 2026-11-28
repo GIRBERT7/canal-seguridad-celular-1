@@ -1,1 +1,457 @@
-[]
+[
+  {
+    "titulo": "4 mitos del celular que casi todos creen",
+    "tema": "Mitos comunes sobre batería, navegación privada, seguridad y candados web",
+    "etiqueta": "MITOS",
+    "gancho": "Mitos del celular que *casi todos* creen",
+    "pasos": [
+      {
+        "narracion": "Cerrar todas las apps no suele ahorrar batería. Reabrirlas *gasta más*.",
+        "problema": "Mito: cerrar apps",
+        "solucion": "Realidad: casi no ayuda",
+        "visual": "mito",
+        "datos": {
+          "mito": "Cerrar las apps ahorra batería",
+          "realidad": "Casi siempre no: reabrirlas gasta más"
+        }
+      },
+      {
+        "narracion": "El modo incógnito no te hace invisible. Solo no guarda *historial* en tu equipo.",
+        "problema": "Mito: incógnito = invisible",
+        "solucion": "Realidad: solo sin historial",
+        "visual": "mito",
+        "datos": {
+          "mito": "El modo incógnito te hace invisible",
+          "realidad": "Solo no guarda el historial en tu equipo"
+        }
+      },
+      {
+        "narracion": "Ningún celular es inmune. Hay *estafas* para todos los sistemas.",
+        "problema": "Mito: mi celular no corre riesgos",
+        "solucion": "Realidad: hay riesgos en todos",
+        "visual": "mito",
+        "datos": {
+          "mito": "Mi celular no puede tener problemas de seguridad",
+          "realidad": "Ningún celular es inmune a las estafas"
+        }
+      },
+      {
+        "narracion": "El candado en una web solo cifra la conexión. Una web falsa también puede *tenerlo*.",
+        "problema": "Mito: candado = web segura",
+        "solucion": "Realidad: puede ser falsa",
+        "visual": "mito",
+        "datos": {
+          "mito": "Si la web tiene candado, es segura",
+          "realidad": "El candado solo cifra la conexión; una web falsa también puede tenerlo"
+        }
+      }
+    ],
+    "cierre": "*Guárdalo* y mándaselo a quien cree el último",
+    "descripcion": "Cuatro mitos muy comunes sobre el celular y lo que de verdad pasa.",
+    "hashtags": [
+      "#mitos",
+      "#celular",
+      "#seguridad"
+    ],
+    "fuentes": [
+      "Soporte oficial de Apple",
+      "Ayuda oficial de Android",
+      "Guías de seguridad en internet de organismos oficiales"
+    ]
+  },
+  {
+    "titulo": "¿Estafa o legítimo? Adivina en 3 segundos",
+    "tema": "Quiz para reconocer mensajes fraudulentos",
+    "etiqueta": "¿ESTAFA?",
+    "gancho": "¿Estafa o legítimo? Tienes *3 segundos*",
+    "pasos": [
+      {
+        "narracion": "Un paquete que no se entregó y te pide pagar por un enlace raro: es *estafa*.",
+        "problema": "¿Estafa o legítimo?",
+        "solucion": "Estafa: pago por enlace raro",
+        "visual": "chat_link",
+        "datos": {
+          "mensaje": "Tu paquete no pudo entregarse. Paga 1 dólar aquí",
+          "enlace": "correo-envios.top",
+          "quiz": true,
+          "veredicto": "estafa"
+        }
+      },
+      {
+        "narracion": "Un código que *tú pediste* es legítimo. Si no lo pediste, alguien intenta entrar a tu cuenta.",
+        "problema": "¿Estafa o legítimo?",
+        "solucion": "Legítimo si tú lo pediste",
+        "visual": "chat_link",
+        "datos": {
+          "mensaje": "Tu código de acceso es 482913. No lo compartas con nadie",
+          "enlace": "",
+          "quiz": true,
+          "veredicto": "legitimo"
+        }
+      },
+      {
+        "narracion": "Un premio que no pediste, con prisa y un enlace raro: *estafa*.",
+        "problema": "¿Estafa o legítimo?",
+        "solucion": "Estafa: premio con prisa",
+        "visual": "chat_link",
+        "datos": {
+          "mensaje": "Ganaste un viaje. Reclámalo antes de que termine el día",
+          "enlace": "premios-ya.click",
+          "quiz": true,
+          "veredicto": "estafa"
+        }
+      },
+      {
+        "narracion": "Un familiar con número nuevo que pide dinero: *llámalo* antes de pagar.",
+        "problema": "¿Estafa o legítimo?",
+        "solucion": "Estafa: verifica llamando",
+        "visual": "chat_link",
+        "datos": {
+          "mensaje": "Hola, soy tu hijo. Cambié de número, mándame dinero",
+          "enlace": "",
+          "quiz": true,
+          "veredicto": "estafa"
+        }
+      }
+    ],
+    "cierre": "Si dudas, *no toques* nada y verifica por otro medio",
+    "descripcion": "Pon a prueba tu ojo: cuatro mensajes, ¿cuáles son estafa?",
+    "hashtags": [
+      "#estafas",
+      "#quiz",
+      "#seguridad"
+    ],
+    "fuentes": [
+      "Guías de seguridad de tu banco",
+      "Organismos oficiales de ciberseguridad de tu país"
+    ]
+  },
+  {
+    "titulo": "Tu celular antes y después de estos 4 cambios",
+    "tema": "Cuatro hábitos de seguridad digital con su mejora",
+    "etiqueta": "ANTES Y DESPUÉS",
+    "gancho": "Tu celular *antes y después* de estos cambios",
+    "pasos": [
+      {
+        "narracion": "Una contraseña corta y repetida se adivina fácil. Usa una larga y *única* por cuenta.",
+        "problema": "Antes: clave corta",
+        "solucion": "Después: larga y única",
+        "visual": "versus",
+        "datos": {
+          "antes": "La misma clave corta en todo",
+          "despues": "Una clave larga y distinta por cuenta"
+        }
+      },
+      {
+        "narracion": "Activa la verificación en *dos pasos*: aunque roben tu clave, no entran.",
+        "problema": "Antes: solo la clave",
+        "solucion": "Después: dos pasos",
+        "visual": "versus",
+        "datos": {
+          "antes": "Cuentas protegidas solo con clave",
+          "despues": "Verificación en dos pasos activa"
+        }
+      },
+      {
+        "narracion": "Con una copia de seguridad, perder el celular no es perder tus *fotos*.",
+        "problema": "Antes: sin respaldo",
+        "solucion": "Después: copia activa",
+        "visual": "versus",
+        "datos": {
+          "antes": "Fotos y chats solo en el celular",
+          "despues": "Copia de seguridad activada"
+        }
+      },
+      {
+        "narracion": "En un wifi público evita entrar al banco. Mejor usa tus *datos móviles*.",
+        "problema": "Antes: banco en wifi público",
+        "solucion": "Después: datos móviles",
+        "visual": "versus",
+        "datos": {
+          "antes": "Entrar al banco en wifi público",
+          "despues": "Usar tus datos móviles para el banco"
+        }
+      }
+    ],
+    "cierre": "*Guárdalo* y arregla uno hoy mismo",
+    "descripcion": "Cuatro cambios sencillos que mejoran la seguridad de tu celular.",
+    "hashtags": [
+      "#seguridad",
+      "#trucoscelular",
+      "#tips"
+    ],
+    "fuentes": [
+      "Guías de seguridad de Google",
+      "Soporte oficial de Apple",
+      "Organismos oficiales de ciberseguridad"
+    ]
+  },
+  {
+    "titulo": "Caso ilustrativo: así puede caer cualquiera",
+    "tema": "Un caso inventado de falso mensaje bancario y la reacción correcta",
+    "etiqueta": "HISTORIA ILUSTRATIVA",
+    "gancho": "Caso ilustrativo: así puede caer *cualquiera*",
+    "pasos": [
+      {
+        "narracion": "Ana recibe un mensaje que dice ser de su banco. Habla de un cargo *raro*.",
+        "problema": "Mensaje que parece del banco",
+        "solucion": "Mantén la calma",
+        "visual": "chat_story",
+        "datos": {
+          "mensajes": [
+            {
+              "de": "ellos",
+              "texto": "Banco: detectamos un cargo raro en tu cuenta"
+            }
+          ]
+        }
+      },
+      {
+        "narracion": "Le piden confirmar su clave para cancelarlo. Ahí empieza el *engaño*.",
+        "problema": "Te piden tu clave",
+        "solucion": "No la des por mensaje",
+        "visual": "chat_story",
+        "datos": {
+          "mensajes": [
+            {
+              "de": "ellos",
+              "texto": "Banco: detectamos un cargo raro en tu cuenta"
+            },
+            {
+              "de": "ellos",
+              "texto": "Confirma tu clave para cancelarlo"
+            }
+          ]
+        }
+      },
+      {
+        "narracion": "Le meten *prisa* para que no piense: tiene cinco minutos.",
+        "problema": "Te meten prisa",
+        "solucion": "La prisa es una alarma",
+        "visual": "chat_story",
+        "datos": {
+          "mensajes": [
+            {
+              "de": "ellos",
+              "texto": "Confirma tu clave para cancelarlo"
+            },
+            {
+              "de": "ellos",
+              "texto": "Tienes 5 minutos o se bloquea tu tarjeta"
+            }
+          ]
+        }
+      },
+      {
+        "narracion": "Ana respira y decide *llamar* al número que sale en su tarjeta.",
+        "problema": "Duda del mensaje",
+        "solucion": "Llama al número oficial",
+        "visual": "chat_story",
+        "datos": {
+          "mensajes": [
+            {
+              "de": "ellos",
+              "texto": "Tienes 5 minutos o se bloquea tu tarjeta"
+            },
+            {
+              "de": "tu",
+              "texto": "Voy a llamar a mi banco"
+            }
+          ]
+        }
+      },
+      {
+        "narracion": "El banco le confirma que no pide claves por mensaje. Ana se *salvó*.",
+        "problema": "Era una estafa",
+        "solucion": "Tu banco no pide tu clave",
+        "visual": "lock",
+        "datos": {
+          "etiqueta": "Nunca des tu clave por mensaje"
+        }
+      }
+    ],
+    "cierre": "*Guárdalo*, por si alguien cercano recibe este mensaje",
+    "descripcion": "Un caso ilustrativo, inventado pero realista, de cómo funciona una estafa por mensaje y cómo frenarla.",
+    "hashtags": [
+      "#estafas",
+      "#historia",
+      "#seguridad"
+    ],
+    "fuentes": [
+      "Guías de seguridad de tu banco",
+      "Organismos oficiales de ciberseguridad de tu país"
+    ]
+  },
+  {
+    "titulo": "Permisos de apps que debes revisar hoy",
+    "tema": "Cómo revisar y limitar los permisos de las apps",
+    "etiqueta": "CELULAR",
+    "gancho": "Tus apps saben más de ti de lo que *crees*",
+    "pasos": [
+      {
+        "narracion": "Una app de linterna no necesita tu *ubicación*. Quítasela.",
+        "problema": "Linterna pide ubicación",
+        "solucion": "Quita permisos de más",
+        "visual": "toggles",
+        "datos": {
+          "items": [
+            "Cámara",
+            "Ubicación",
+            "Micrófono",
+            "Contactos"
+          ],
+          "malo": 1
+        }
+      },
+      {
+        "narracion": "Para la ubicación, elige *solo mientras usas* la app, si tu celular lo permite.",
+        "problema": "Ubicación siempre activa",
+        "solucion": "Solo mientras la usas",
+        "visual": "toggles",
+        "datos": {
+          "items": [
+            "Mapas",
+            "Clima",
+            "Juego",
+            "Tienda"
+          ],
+          "malo": 2
+        }
+      },
+      {
+        "narracion": "Revisa qué apps tienen acceso al *micrófono* y a la cámara.",
+        "problema": "Micrófono sin motivo",
+        "solucion": "Déjalo solo donde lo uses",
+        "visual": "toggles",
+        "datos": {
+          "items": [
+            "Llamadas",
+            "Notas de voz",
+            "Juego",
+            "Calculadora"
+          ],
+          "malo": 3
+        }
+      },
+      {
+        "narracion": "Las apps que ya no usas siguen ahí. *Desinstálalas*.",
+        "problema": "Apps que no usas",
+        "solucion": "Desinstálalas",
+        "visual": "meter",
+        "datos": {
+          "etiqueta": "Apps instaladas",
+          "antes": 80,
+          "despues": 45,
+          "unidad": ""
+        }
+      },
+      {
+        "narracion": "Haz esta revisión una vez al *mes*. Toma cinco minutos.",
+        "problema": "Se te olvida revisar",
+        "solucion": "Ponte un recordatorio mensual",
+        "visual": "notif",
+        "datos": {
+          "items": [
+            "Revisar permisos",
+            "Borrar apps viejas",
+            "Actualizar el celular"
+          ]
+        }
+      }
+    ],
+    "cierre": "*Guárdalo* y revísalo hoy mismo",
+    "descripcion": "Cómo revisar los permisos de tus apps y proteger tu privacidad en cinco pasos.",
+    "hashtags": [
+      "#privacidad",
+      "#permisos",
+      "#celular"
+    ],
+    "fuentes": [
+      "Ayuda oficial de Android",
+      "Soporte oficial de Apple"
+    ]
+  },
+  {
+    "titulo": "Haz que la batería de tu celular dure más",
+    "tema": "Hábitos simples para ahorrar batería",
+    "etiqueta": "CELULAR",
+    "gancho": "Tu batería no se gasta sola: estos son los *culpables*",
+    "pasos": [
+      {
+        "narracion": "Una pantalla muy brillante es de lo que más gasta. Bájale el *brillo*.",
+        "problema": "Brillo al máximo",
+        "solucion": "Brillo automático o más bajo",
+        "visual": "meter",
+        "datos": {
+          "etiqueta": "Batería restante",
+          "antes": 20,
+          "despues": 35,
+          "unidad": "%"
+        }
+      },
+      {
+        "narracion": "Activa el *modo ahorro* antes de quedarte sin carga.",
+        "problema": "Batería al 20%",
+        "solucion": "Activa el modo ahorro",
+        "visual": "meter",
+        "datos": {
+          "etiqueta": "Batería restante",
+          "antes": 20,
+          "despues": 45,
+          "unidad": "%"
+        }
+      },
+      {
+        "narracion": "Las apps con ubicación *siempre* activa consumen de más.",
+        "problema": "Ubicación siempre activa",
+        "solucion": "Solo mientras usas la app",
+        "visual": "toggles",
+        "datos": {
+          "items": [
+            "Mapas",
+            "Redes",
+            "Juego",
+            "Tienda"
+          ],
+          "malo": 1
+        }
+      },
+      {
+        "narracion": "Silencia las *notificaciones* que no necesitas: cada una enciende la pantalla.",
+        "problema": "Avisos todo el día",
+        "solucion": "Silencia apps que no usas",
+        "visual": "notif",
+        "datos": {
+          "items": [
+            "Oferta del día",
+            "Nuevo juego",
+            "Te extrañamos"
+          ]
+        }
+      },
+      {
+        "narracion": "Y no lo dejes al sol: el *calor* daña la batería.",
+        "problema": "Celular al sol",
+        "solucion": "Guárdalo a la sombra",
+        "visual": "meter",
+        "datos": {
+          "etiqueta": "Temperatura del celular",
+          "antes": 90,
+          "despues": 30,
+          "unidad": "°"
+        }
+      }
+    ],
+    "cierre": "*Guárdalo* y cuéntame cuál no sabías",
+    "descripcion": "Cinco hábitos simples para que la batería de tu celular rinda más durante el día.",
+    "hashtags": [
+      "#bateria",
+      "#trucoscelular",
+      "#android"
+    ],
+    "fuentes": [
+      "Soporte oficial de tu fabricante",
+      "Guía de batería de Apple"
+    ]
+  }
+]
